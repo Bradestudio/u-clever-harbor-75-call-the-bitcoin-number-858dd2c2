@@ -43,6 +43,8 @@ def main():
         sys.exit("entry line must not contain double spaces")
     if any(ord(ch) < 32 or ord(ch) == 127 for ch in line):
         sys.exit("entry line must not contain control characters")
+    if any(ord(ch) in (0x00A0, 0x200B, 0xFEFF) for ch in line):
+        sys.exit("entry line must not contain invisible characters")
     if line.count("$") < 1:
         sys.exit("entry line must name the price in USD")
     if not line.startswith("$41,750"):
